@@ -15,6 +15,7 @@ const { Content } = await render(article);
 const dateFormatter = new Intl.DateTimeFormat('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' });
 const baseUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const imageUrl = article.data.image ? `${baseUrl}${article.data.image.replace(/^\/+/, '')}` : undefined;
+const videoUrl = article.data.video ? `${baseUrl}${article.data.video.replace(/^\/+/, '')}` : undefined;
 ---
 
 <MainLayout title={`${article.data.title} | FinnClass.hu`} description={article.data.excerpt}>
@@ -32,6 +33,12 @@ const imageUrl = article.data.image ? `${baseUrl}${article.data.image.replace(/^
       <div class="mx-auto">
         {imageUrl && <img class="article-image" src={imageUrl} alt={article.data.imageAlt ?? ''} />}
         <Content />
+        {videoUrl && (
+          <>
+            <video class="d-block w-100 rounded bg-dark" src={videoUrl} controls playsinline preload="metadata" aria-label={article.data.title}></video>
+            <p class="mt-2"><a href={videoUrl}>A videó megnyitása külön (MP4)</a></p>
+          </>
+        )}
       </div>
     </article>
   </main>
